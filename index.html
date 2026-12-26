@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -23,26 +22,50 @@ h1{font-size:30px;margin-bottom:8px}
 input,textarea{width:100%;background:#090914;color:white;border:1px solid #393553;border-radius:11px;padding:14px;margin:9px 0;font-size:15px}
 textarea{min-height:100px;resize:vertical}
 button{background:linear-gradient(100deg,#7549e8,#a34be0);color:white;border:0;border-radius:11px;padding:14px 18px;font-size:15px;font-weight:bold;width:100%;margin-top:8px}
+button:disabled{opacity:.5}
 button:active{opacity:.8}
 .notice{color:#aaa;font-size:12px;line-height:1.5;margin-top:13px}
 footer{text-align:center;color:#777;padding:30px;font-size:12px}
+#chat{max-height:400px;overflow-y:auto}
+#chat p{background:#20203a;padding:12px;border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:500px){h1{font-size:25px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✦ VLAD AI STUDIO</div>
 <div class="tag">AI CREATIVE PLATFORM</div>
 </header>
+
 <main>
 <h1>Твоя собственная AI-студия</h1>
 <p class="sub">Создавай идеи, изображения, мультфильмы и видео с помощью ИИ.</p>
 
 <div class="grid">
-<div class="card"><div class="emoji">💬</div><h3>ИИ-ассистент</h3><p>Общение, идеи и ответы на вопросы.</p></div>
-<div class="card"><div class="emoji">🎬</div><h3>Видео по тексту</h3><p>Превращай описания в видео.</p></div>
-<div class="card"><div class="emoji">📸</div><h3>Оживление фото</h3><p>Создавай движение из фотографий.</p></div>
-<div class="card"><div class="emoji">🎨</div><h3>Мультфильмы</h3><p>Создавай мультяшные образы.</p></div>
+<div class="card">
+<div class="emoji">💬</div>
+<h3>ИИ-ассистент</h3>
+<p>Общение, идеи и ответы на вопросы.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🎬</div>
+<h3>Видео по тексту</h3>
+<p>Превращай описания в видео.</p>
+</div>
+
+<div class="card">
+<div class="emoji">📸</div>
+<h3>Оживление фото</h3>
+<p>Создавай движение из фотографий.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🎨</div>
+<h3>Мультфильмы</h3>
+<p>Создавай мультяшные образы.</p>
+</div>
 </div>
 
 <div class="panel">
@@ -61,92 +84,104 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 <div class="panel">
 <h2>💬 ИИ-ассистент</h2>
 <div id="chat"></div>
-<input id="message" placeholder="Напиши сообщение...">
-<button onclick="chat()">Отправить</button>
+<input id="message" placeholder="Напиши сообщение..." autocomplete="off">
+<button id="sendButton" onclick="chat()">Отправить</button>
 </div>
 
-<p class="notice">Первая версия интерфейса. Генерация видео, обработка фото и ответы ИИ пока не подключены. Подключение будем делать отдельно, используя бесплатные сервисы и доступные лимиты.</p>
+<p class="notice">
+ИИ-ассистент подключается через сервер Vlad AI Studio.
+Генерация видео и обработка фотографий будут добавлены отдельно.
+</p>
+
 </main>
+
 <footer>Vlad AI Studio © 2026</footer>
-<script>
-function demo(name){
-alert(name+" появится после подключения бесплатного сервиса генерации.");
-}
-async function chat(){
-  let input = document.getElementById('message');
-  let box = document.getElementById('chat');
-  let message = input.value.trim();
 
-  if (!message) return;
-
-  box.innerHTML += '<p><b>Ты:</b> ' + escapeText(message) + '</p>';
-  input.value = '';
-
-  let answer = document.createElement('p');
-  answer.textContent = 'Vlad AI думает...';
-  box.appendChild(answer);
-
-  try {
-    let response = await fetch(
-      'https://vlad-ai-server.4ykdwmvm4r.workers.dev',
-      {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({message: message})
-      }
-    );
-
-    let data = await response.json();
-    answer.textContent = 'Vlad AI: ' + (data.reply || data.error || 'Нет ответа');
-  } catch (error) {
-    answer.textContent = 'Ошибка подключения к серверу.';
-  }
-}
-function escapeText(s){
-return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-</script>
 <script>
 const SERVER_URL = "https://vlad-ai-server.4ykdwmvm4r.workers.dev";
 
-document.addEventListener("DOMContentLoaded", () => {
-  const input = document.querySelector("textarea");
-  const button = document.querySelector("button");
-  const chat = document.querySelector("#chat");
+let historyMessages = [];
 
-  if (!input || !button || !chat) {
-    console.log("Элементы чата не найдены");
-    return;
-  }
+function demo(name){
+  alert(name + " пока находится в разработке.");
+}
 
-  button.addEventListener("click", async () => {
-    const message = input.value.trim();
-    if (!message) return;
+function addMessage(role, text){
+  const box = document.getElementById("chat");
+  const p = document.createElement("p");
+  const b = document.createElement("b");
 
-    chat.innerHTML += `<p><b>Ты:</b> ${message.replace(/</g, "&lt;")}</p>`;
-    input.value = "";
-    button.disabled = true;
+  b.textContent = role + ": ";
+  p.appendChild(b);
+  p.appendChild(document.createTextNode(text));
+  box.appendChild(p);
+  box.scrollTop = box.scrollHeight;
 
-    const loading = document.createElement("p");
-    loading.textContent = "Vlad AI думает...";
-    chat.appendChild(loading);
+  return p;
+}
 
-    try {
-      const response = await fetch(SERVER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message })
-      });
+async function chat(){
+  const input = document.getElementById("message");
+  const button = document.getElementById("sendButton");
+  const message = input.value.trim();
 
-      const data = await response.json();
-      loading.textContent = data.reply || data.error || "Нет ответа";
-    } catch (error) {
-      loading.textContent = "Не удалось связаться с сервером.";
-    } finally {
-      button.disabled = false;
-    }
+  if(!message || button.disabled) return;
+
+  addMessage("Ты", message);
+  input.value = "";
+  button.disabled = true;
+
+  const loading = addMessage("Vlad AI", "Думаю...");
+
+  historyMessages.push({
+    role: "user",
+    content: message
   });
+
+  try{
+    const response = await fetch(SERVER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: historyMessages.slice(-12)
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "Ошибка сервера");
+    }
+
+    if(!data.reply){
+      throw new Error("Сервер не вернул ответ");
+    }
+
+    loading.textContent = "Vlad AI: " + data.reply;
+
+    historyMessages.push({
+      role: "assistant",
+      content: data.reply
+    });
+
+  }catch(error){
+    loading.textContent = "Ошибка: " + error.message;
+    historyMessages.pop();
+  }finally{
+    button.disabled = false;
+    input.focus();
+  }
+}
+
+document.getElementById("message").addEventListener("keydown", function(event){
+  if(event.key === "Enter"){
+    event.preventDefault();
+    chat();
+  }
 });
 </script>
+
 </body>
 </html>
