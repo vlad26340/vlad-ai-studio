@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,106 +8,112 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090914;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 18px;border-bottom:1px solid #25233c;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:bold;color:#b69cff}
-.tag{color:#aaa;font-size:12px}
-main{max-width:850px;margin:auto;padding:24px 17px}
-h1{font-size:30px;margin-bottom:8px}
-.sub{color:#aaa;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:#151528;border:1px solid #302c50;border-radius:17px;padding:20px;min-height:130px}
-.card .emoji{font-size:28px}
-.card h3{margin:12px 0 7px}
-.card p{color:#aaa;font-size:13px;margin:0}
-.panel{margin-top:22px;background:#151528;border:1px solid #302c50;border-radius:17px;padding:19px}
+header{padding:20px 17px;border-bottom:1px solid #25233c;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:bold;color:#b69cff}
+.tag{color:#aaa;font-size:10px}
+main{max-width:850px;margin:auto;padding:22px 16px}
+h1{font-size:28px;margin:8px 0}
+h2{font-size:20px;margin-top:0}
+.sub{color:#aaa;margin-bottom:24px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.panel{background:#151528;border:1px solid #302c50;border-radius:16px;padding:17px}
+.card{min-height:120px}
+.emoji{font-size:27px}
+.card h3{margin:10px 0 6px}
+.card p{color:#aaa;font-size:13px;margin:0;line-height:1.4}
+.panel{margin-top:17px}
 input,textarea{width:100%;background:#090914;color:white;border:1px solid #393553;border-radius:11px;padding:14px;margin:9px 0;font-size:15px}
-textarea{min-height:100px;resize:vertical}
+textarea{min-height:95px;resize:vertical}
 button{background:linear-gradient(100deg,#7549e8,#a34be0);color:white;border:0;border-radius:11px;padding:14px 18px;font-size:15px;font-weight:bold;width:100%;margin-top:8px}
 button:disabled{opacity:.5}
-button:active{opacity:.8}
-.notice{color:#aaa;font-size:12px;line-height:1.5;margin-top:13px}
-footer{text-align:center;color:#777;padding:30px;font-size:12px}
+.notice{color:#aaa;font-size:12px;line-height:1.5;margin-top:12px}
 #chat{max-height:400px;overflow-y:auto}
-#chat p{background:#20203a;padding:12px;border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
-@media(max-width:500px){h1{font-size:25px}.grid{grid-template-columns:1fr}}
+#chat p{background:#20203a;padding:12px;border-radius:10px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+#generatedImage{width:100%;border-radius:12px;margin-top:14px}
+footer{text-align:center;color:#777;padding:28px;font-size:12px}
+@media(max-width:500px){
+h1{font-size:24px}
+.grid{grid-template-columns:1fr}
+.tag{display:none}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">✦ VLAD AI STUDIO</div>
-<div class="tag">AI CREATIVE PLATFORM</div>
+  <div class="logo">✦ VLAD AI STUDIO</div>
+  <div class="tag">AI CREATIVE PLATFORM</div>
 </header>
 
 <main>
-<h1>Твоя собственная AI-студия</h1>
-<p class="sub">Создавай идеи, изображения, мультфильмы и видео с помощью ИИ.</p>
+  <h1>Твоя собственная AI-студия</h1>
+  <p class="sub">Общайся с ИИ, создавай изображения и готовь идеи для видео.</p>
 
-<div class="grid">
-<div class="card">
-<div class="emoji">💬</div>
-<h3>ИИ-ассистент</h3>
-<p>Общение, идеи и ответы на вопросы.</p>
-</div>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">💬</div>
+      <h3>ИИ-ассистент</h3>
+      <p>Общение, идеи и ответы на вопросы.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>Генерация изображений</h3>
+      <p>Создавай картинки по описанию.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📸</div>
+      <h3>Оживление фото</h3>
+      <p>Подготовка фотографий для анимации.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎬</div>
+      <h3>Создание видео</h3>
+      <p>Подготовка идей и сценариев.</p>
+    </div>
+  </div>
 
-<div class="card">
-<div class="emoji">🎬</div>
-<h3>Видео по тексту</h3>
-<p>Превращай описания в видео.</p>
-</div>
+  <div class="panel">
+    <h2>🎨 Создать изображение</h2>
+    <textarea id="imagePrompt" placeholder="Например: красивый футуристический город на закате, кинематографичный стиль..."></textarea>
+    <button id="imageButton" onclick="generateImage()">Создать изображение</button>
+    <p id="imageStatus" class="notice"></p>
+    <img id="generatedImage" style="display:none" alt="Созданное изображение">
+  </div>
 
-<div class="card">
-<div class="emoji">📸</div>
-<h3>Оживление фото</h3>
-<p>Создавай движение из фотографий.</p>
-</div>
+  <div class="panel">
+    <h2>📸 Оживить фотографию</h2>
+    <input id="photoFile" type="file" accept="image/*">
+    <textarea id="photoPrompt" placeholder="Опиши, какое движение должно появиться на фотографии..."></textarea>
+    <p class="notice">Функция анимации фотографии пока готовится.</p>
+    <button onclick="alert('Анимация фотографий пока в разработке.')">Оживить фото</button>
+  </div>
 
-<div class="card">
-<div class="emoji">🎨</div>
-<h3>Мультфильмы</h3>
-<p>Создавай мультяшные образы.</p>
-</div>
-</div>
+  <div class="panel">
+    <h2>🎬 Создать видео</h2>
+    <textarea id="videoPrompt" placeholder="Опиши видео, которое хочешь создать..."></textarea>
+    <p class="notice">Генератор видео пока готовится к подключению.</p>
+    <button onclick="alert('Генератор видео пока в разработке.')">Создать видео</button>
+  </div>
 
-<div class="panel">
-<h2>🎬 Создать видео</h2>
-<textarea id="prompt" placeholder="Опиши видео, которое хочешь создать..."></textarea>
-<button onclick="demo('Видео')">Создать видео</button>
-</div>
+  <div class="panel">
+    <h2>💬 ИИ-ассистент</h2>
+    <div id="chat"></div>
+    <input id="message" placeholder="Напиши сообщение..." autocomplete="off">
+    <button id="sendButton" onclick="chat()">Отправить</button>
+  </div>
 
-<div class="panel">
-<h2>📸 Оживить фотографию</h2>
-<input type="file" accept="image/*">
-<textarea placeholder="Опиши, что должно происходить на фото..."></textarea>
-<button onclick="demo('Оживление фото')">Оживить фото</button>
-</div>
-
-<div class="panel">
-<h2>💬 ИИ-ассистент</h2>
-<div id="chat"></div>
-<input id="message" placeholder="Напиши сообщение..." autocomplete="off">
-<button id="sendButton" onclick="chat()">Отправить</button>
-</div>
-
-<p class="notice">
-ИИ-ассистент подключается через сервер Vlad AI Studio.
-Генерация видео и обработка фотографий будут добавлены отдельно.
-</p>
-
+  <p class="notice">
+    Vlad AI Studio. Генерация изображений и ответы ИИ используют ресурсы Cloudflare Workers AI и могут иметь ограничения по доступности и количеству запросов.
+  </p>
 </main>
 
 <footer>Vlad AI Studio © 2026</footer>
 
 <script>
 const SERVER_URL = "https://vlad-ai-server.4ykdwmvm4r.workers.dev";
-
 let historyMessages = [];
 
-function demo(name){
-  alert(name + " пока находится в разработке.");
-}
-
-function addMessage(role, text){
+function addMessage(role, text) {
   const box = document.getElementById("chat");
   const p = document.createElement("p");
   const b = document.createElement("b");
@@ -120,12 +127,12 @@ function addMessage(role, text){
   return p;
 }
 
-async function chat(){
+async function chat() {
   const input = document.getElementById("message");
   const button = document.getElementById("sendButton");
   const message = input.value.trim();
 
-  if(!message || button.disabled) return;
+  if (!message || button.disabled) return;
 
   addMessage("Ты", message);
   input.value = "";
@@ -138,12 +145,10 @@ async function chat(){
     content: message
   });
 
-  try{
+  try {
     const response = await fetch(SERVER_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
         messages: historyMessages.slice(-12)
       })
@@ -151,11 +156,11 @@ async function chat(){
 
     const data = await response.json();
 
-    if(!response.ok){
+    if (!response.ok) {
       throw new Error(data.error || "Ошибка сервера");
     }
 
-    if(!data.reply){
+    if (!data.reply) {
       throw new Error("Сервер не вернул ответ");
     }
 
@@ -166,17 +171,59 @@ async function chat(){
       content: data.reply
     });
 
-  }catch(error){
+  } catch (error) {
     loading.textContent = "Ошибка: " + error.message;
     historyMessages.pop();
-  }finally{
+  } finally {
     button.disabled = false;
-    input.focus();
   }
 }
 
-document.getElementById("message").addEventListener("keydown", function(event){
-  if(event.key === "Enter"){
+async function generateImage() {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const button = document.getElementById("imageButton");
+  const status = document.getElementById("imageStatus");
+  const image = document.getElementById("generatedImage");
+
+  if (!prompt) {
+    status.textContent = "Сначала опиши изображение.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Создаю изображение...";
+  image.style.display = "none";
+
+  try {
+    const response = await fetch(SERVER_URL + "/image", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({prompt})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Ошибка генерации");
+    }
+
+    if (!data.image) {
+      throw new Error("Сервер не вернул изображение");
+    }
+
+    image.src = data.image;
+    image.style.display = "block";
+    status.textContent = "Изображение готово!";
+
+  } catch (error) {
+    status.textContent = "Ошибка: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
     event.preventDefault();
     chat();
   }
