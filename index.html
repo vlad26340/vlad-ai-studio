@@ -83,5 +83,47 @@ function escapeText(s){
 return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
+<script>
+const SERVER_URL = "https://vlad-ai-server.4ykdwmvm4r.workers.dev";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.querySelector("textarea");
+  const button = document.querySelector("button");
+  const chat = document.querySelector("#chat");
+
+  if (!input || !button || !chat) {
+    console.log("Элементы чата не найдены");
+    return;
+  }
+
+  button.addEventListener("click", async () => {
+    const message = input.value.trim();
+    if (!message) return;
+
+    chat.innerHTML += `<p><b>Ты:</b> ${message.replace(/</g, "&lt;")}</p>`;
+    input.value = "";
+    button.disabled = true;
+
+    const loading = document.createElement("p");
+    loading.textContent = "Vlad AI думает...";
+    chat.appendChild(loading);
+
+    try {
+      const response = await fetch(SERVER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+      loading.textContent = data.reply || data.error || "Нет ответа";
+    } catch (error) {
+      loading.textContent = "Не удалось связаться с сервером.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
+</script>
 </body>
 </html>
