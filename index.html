@@ -72,12 +72,35 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 function demo(name){
 alert(name+" появится после подключения бесплатного сервиса генерации.");
 }
-function chat(){
-let input=document.getElementById('message');
-if(!input.value.trim())return;
-let box=document.getElementById('chat');
-box.innerHTML+='<p><b>Ты:</b> '+escapeText(input.value)+'</p><p><b>Vlad AI:</b> Чат пока находится в режиме демонстрации. Подключение ИИ будет следующим этапом.</p>';
-input.value='';
+async function chat(){
+  let input = document.getElementById('message');
+  let box = document.getElementById('chat');
+  let message = input.value.trim();
+
+  if (!message) return;
+
+  box.innerHTML += '<p><b>Ты:</b> ' + escapeText(message) + '</p>';
+  input.value = '';
+
+  let answer = document.createElement('p');
+  answer.textContent = 'Vlad AI думает...';
+  box.appendChild(answer);
+
+  try {
+    let response = await fetch(
+      'https://vlad-ai-server.4ykdwmvm4r.workers.dev',
+      {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: message})
+      }
+    );
+
+    let data = await response.json();
+    answer.textContent = 'Vlad AI: ' + (data.reply || data.error || 'Нет ответа');
+  } catch (error) {
+    answer.textContent = 'Ошибка подключения к серверу.';
+  }
 }
 function escapeText(s){
 return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
