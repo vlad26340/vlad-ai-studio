@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlad AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090914;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #25233c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold;color:#b69cff}
+.tag{color:#aaa;font-size:12px}
+main{max-width:850px;margin:auto;padding:24px 17px}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#aaa;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:#151528;border:1px solid #302c50;border-radius:17px;padding:20px;min-height:130px}
+.card .emoji{font-size:28px}
+.card h3{margin:12px 0 7px}
+.card p{color:#aaa;font-size:13px;margin:0}
+.panel{margin-top:22px;background:#151528;border:1px solid #302c50;border-radius:17px;padding:19px}
+input,textarea{width:100%;background:#090914;color:white;border:1px solid #393553;border-radius:11px;padding:14px;margin:9px 0;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{background:linear-gradient(100deg,#7549e8,#a34be0);color:white;border:0;border-radius:11px;padding:14px 18px;font-size:15px;font-weight:bold;width:100%;margin-top:8px}
+button:active{opacity:.8}
+.notice{color:#aaa;font-size:12px;line-height:1.5;margin-top:13px}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+@media(max-width:500px){h1{font-size:25px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ VLAD AI STUDIO</div>
+<div class="tag">AI CREATIVE PLATFORM</div>
+</header>
+<main>
+<h1>Твоя собственная AI-студия</h1>
+<p class="sub">Создавай идеи, изображения, мультфильмы и видео с помощью ИИ.</p>
+
+<div class="grid">
+<div class="card"><div class="emoji">💬</div><h3>ИИ-ассистент</h3><p>Общение, идеи и ответы на вопросы.</p></div>
+<div class="card"><div class="emoji">🎬</div><h3>Видео по тексту</h3><p>Превращай описания в видео.</p></div>
+<div class="card"><div class="emoji">📸</div><h3>Оживление фото</h3><p>Создавай движение из фотографий.</p></div>
+<div class="card"><div class="emoji">🎨</div><h3>Мультфильмы</h3><p>Создавай мультяшные образы.</p></div>
+</div>
+
+<div class="panel">
+<h2>🎬 Создать видео</h2>
+<textarea id="prompt" placeholder="Опиши видео, которое хочешь создать..."></textarea>
+<button onclick="demo('Видео')">Создать видео</button>
+</div>
+
+<div class="panel">
+<h2>📸 Оживить фотографию</h2>
+<input type="file" accept="image/*">
+<textarea placeholder="Опиши, что должно происходить на фото..."></textarea>
+<button onclick="demo('Оживление фото')">Оживить фото</button>
+</div>
+
+<div class="panel">
+<h2>💬 ИИ-ассистент</h2>
+<div id="chat"></div>
+<input id="message" placeholder="Напиши сообщение...">
+<button onclick="chat()">Отправить</button>
+</div>
+
+<p class="notice">Первая версия интерфейса. Генерация видео, обработка фото и ответы ИИ пока не подключены. Подключение будем делать отдельно, используя бесплатные сервисы и доступные лимиты.</p>
+</main>
+<footer>Vlad AI Studio © 2026</footer>
+<script>
+function demo(name){
+alert(name+" появится после подключения бесплатного сервиса генерации.");
+}
+function chat(){
+let input=document.getElementById('message');
+if(!input.value.trim())return;
+let box=document.getElementById('chat');
+box.innerHTML+='<p><b>Ты:</b> '+escapeText(input.value)+'</p><p><b>Vlad AI:</b> Чат пока находится в режиме демонстрации. Подключение ИИ будет следующим этапом.</p>';
+input.value='';
+}
+function escapeText(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
